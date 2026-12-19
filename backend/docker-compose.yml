@@ -1,0 +1,24 @@
+# PostgreSQL 16 for ReadingLife.
+# Credentials are read from backend/.env (copy .env.example to .env first).
+# POSTGRES_PASSWORD is required; compose refuses to start without it.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: readinglife-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-readinglife}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-readinglife}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - readinglife_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-readinglife} -d $${POSTGRES_DB:-readinglife}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  readinglife_pgdata:

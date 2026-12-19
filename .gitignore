@@ -1,0 +1,59 @@
+# ---------- Environment & secrets ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---------- Node / Frontend ----------
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+
+# ---------- Rust / Tauri ----------
+src-tauri/target/
+target/
+**/*.rs.bk
+src-tauri/gen/schemas/
+
+# ---------- Python / Backend ----------
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---------- Databases, vault & local storage ----------
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.rlv
+*.rlbackup
+backend/storage/
+storage/
+uploads/
+vault/
+
+# ---------- Build archives & temp artifacts ----------
+*.zip
+*.log
+npm-debug.log*
+
+# ---------- OS / IDE ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

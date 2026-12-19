@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Odyssey Reader (ReadingLife) Design Tokens — Exact Figma Variable Parity
+   Themes: Night Sea (dark) & Parchment (light)
+   ========================================================================== */
+:root,
+[data-theme="night-sea"] {
+  --canvas: #0b1f3a;
+  --rail: #091a2c;
+  --panel: #102a43;
+  --panel-elevated: #14324f;
+  --active-tab: #193b48;
+  --line: #30465a;
+  --ink: #f4efe6;
+  --muted: #afbeca;
+  --faint: #91a6b5;
+  --gold: #e8b84a;
+  --gold-ink: #e8c477;
+  --on-gold: #112438;
+  --teal-ink: #86d9d7;
+  --storm-violet: #5b3fa0;
+  --coral-ink: #e8846b;
+  --card-overlay: rgba(7, 25, 42, 0.93);
+  --backdrop: rgba(5, 14, 26, 0.72);
+  --shadow-modal: 0 28px 70px rgba(2, 10, 22, 0.65);
+  color-scheme: dark;
+}
+
+[data-theme="parchment"] {
+  --canvas: #f4efe6;
+  --rail: #ede7db;
+  --panel: #fbf8f0;
+  --panel-elevated: #ffffff;
+  --active-tab: #dce9e3;
+  --line: #cdc6b7;
+  --ink: #142b40;
+  --muted: #506170;
+  --faint: #596a77;
+  --gold: #e8b84a;
+  --gold-ink: #79511b;
+  --on-gold: #112438;
+  --teal-ink: #17676b;
+  --storm-violet: #5b3fa0;
+  --coral-ink: #b84a36;
+  --card-overlay: rgba(250, 245, 232, 0.93);
+  --backdrop: rgba(20, 34, 48, 0.45);
+  --shadow-modal: 0 24px 60px rgba(20, 35, 50, 0.2);
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Reader Paper Themes (4 Figma variants: Night Sea, Parchment, Sepia, OLED)
+   ========================================================================== */
+[data-reader-theme="night-sea"] {
+  --r-desk: #091d30;
+  --r-desk-accent: #d9b575;
+  --r-desk-secondary: #a3b8c5;
+  --r-binding: #122a36;
+  --r-ribbon: #b8914d;
+  --r-edges: #657366;
+  --r-leafline: #8f927a;
+  --r-surface: #17383f;
+  --r-margin: #a5b9ab;
+  --r-engraving: #d9bb79;
+  --r-ink: #efe8d1;
+  --r-secondary: #b5c7bf;
+  --r-outside: #d8e4dc;
+  --r-controls: #173245;
+  --r-control-line: #425361;
+  --r-highlight: rgba(232, 184, 74, 0.24);
+}
+
+[data-reader-theme="parchment"] {
+  --r-desk: #e8e0d0;
+  --r-desk-accent: #775523;
+  --r-desk-secondary: #52616b;
+  --r-binding: #3b524b;
+  --r-ribbon: #537c70;
+  --r-edges: #baae90;
+  --r-leafline: #b7a78a;
+  --r-surface: #f4edd9;
+  --r-margin: #6c6351;
+  --r-engraving: #80602b;
+  --r-ink: #302e26;
+  --r-secondary: #615b4c;
+  --r-outside: #243640;
+  --r-controls: #f6f1e8;
+  --r-control-line: #b8b6a9;
+  --r-highlight: rgba(232, 184, 74, 0.32);
+}
+
+[data-reader-theme="sepia"] {
+  --r-desk: #d0ba95;
+  --r-desk-accent: #584120;
+  --r-desk-secondary: #504637;
+  --r-binding: #684d33;
+  --r-ribbon: #5b6d53;
+  --r-edges: #b7a07c;
+  --r-leafline: #957e5d;
+  --r-surface: #dcc7a4;
+  --r-margin: #5a4d39;
+  --r-engraving: #694a20;
+  --r-ink: #33291d;
+  --r-secondary: #5b4a35;
+  --r-outside: #413422;
+  --r-controls: #e4d2b6;
+  --r-control-line: #ad9978;
+  --r-highlight: rgba(180, 128, 45, 0.28);
+}
+
+[data-reader-theme="oled"] {
+  --r-desk: #000000;
+  --r-desk-accent: #d2b77c;
+  --r-desk-secondary: #ababab;
+  --r-binding: #111215;
+  --r-ribbon: #716450;
+  --r-edges: #363736;
+  --r-leafline: #515350;
+  --r-surface: #000000;
+  --r-margin: #a0a0a0;
+  --r-engraving: #c9b58e;
+  --r-ink: #e2dfd8;
+  --r-secondary: #b7b7b5;
+  --r-outside: #e8e8e8;
+  --r-controls: #191a1d;
+  --r-control-line: #454548;
+  --r-highlight: rgba(210, 183, 124, 0.22);
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+/* Realistic book spine lighting */
+.book-spine-shadow {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(255, 255, 255, 0.14) 5%,
+    rgba(0, 0, 0, 0.18) 10%,
+    transparent 18%
+  );
+}
